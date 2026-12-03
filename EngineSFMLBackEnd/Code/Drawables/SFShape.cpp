@@ -10,7 +10,7 @@
 #include <numbers>
 
 template<typename TShape>
-Colour SFShape<TShape>::GetFillColour()
+Colour SFShape<TShape>::GetFillColour() const
 {
     if (auto s = this->GetPrimaryDrawable())
         return s->getFillColor();
@@ -19,14 +19,14 @@ Colour SFShape<TShape>::GetFillColour()
 }
 
 template<typename TShape>
-void SFShape<TShape>::SetFillColour(const Colour& col)
+void SFShape<TShape>::SetFillColour(Colour col)
 {
     if (auto s = this->GetPrimaryDrawable())
         s->setFillColor(col);
 }
 
 template<typename TShape>
-Colour SFShape<TShape>::GetOutlineColour()
+Colour SFShape<TShape>::GetOutlineColour() const
 {
     if (auto s = this->GetPrimaryDrawable())
         return s->getOutlineColor();
@@ -35,7 +35,7 @@ Colour SFShape<TShape>::GetOutlineColour()
 }
 
 template<typename TShape>
-void SFShape<TShape>::SetOutlineColour(const Colour& col)
+void SFShape<TShape>::SetOutlineColour(Colour col)
 {
     if (auto s = this->GetPrimaryDrawable())
         s->setOutlineColor(col);

@@ -16,6 +16,9 @@ public:
 
 	bool SetTexture(const std::string& texId) override;
 
+	Colour GetColour() const override;
+	void SetColour(Colour colour) override;
+
 	void SetDirection(bool dir) override;
 
 	void Update(float dt) override;

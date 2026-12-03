@@ -93,7 +93,7 @@ void SFText::SetCharSize(unsigned int charSize)
 		txt->setCharacterSize(charSize);
 }
 
-Colour SFText::GetOutlineColour()
+Colour SFText::GetOutlineColour() const
 {
 	if (auto* txt = this->GetPrimaryDrawable())
 		return txt->getOutlineColor();
@@ -101,13 +101,13 @@ Colour SFText::GetOutlineColour()
 	return {};
 }
 
-void SFText::SetOutlineColour(const Colour& colour)
+void SFText::SetOutlineColour(Colour colour)
 {
 	if (auto* txt = this->GetPrimaryDrawable())
 		return txt->setOutlineColor(colour);
 }
 
-Colour SFText::GetFillColour()
+Colour SFText::GetFillColour() const
 {
 	if (auto* txt = this->GetPrimaryDrawable())
 		return txt->getFillColor();
@@ -115,7 +115,7 @@ Colour SFText::GetFillColour()
 	return {};
 }
 
-void SFText::SetFillColour(const Colour& colour)
+void SFText::SetFillColour(Colour colour)
 {
 	if (auto* txt = this->GetPrimaryDrawable())
 		return txt->setFillColor(colour);
@@ -151,7 +151,7 @@ bool SFText::Init()
 
 	SetCharSize(m_config.m_charSize);
 	SetOutlineThickness(m_config.m_charSize / 10.f);
-	SetOutlineColour(m_config.m_colour);
+	SetFillColour(m_config.m_colour);
 	SetPosition(m_config.m_position);
 
 	return true;

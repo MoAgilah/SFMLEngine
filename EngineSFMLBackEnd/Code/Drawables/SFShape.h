@@ -21,11 +21,11 @@ class SFShape : public SFDrawables<TShape>, public IShape
 public:
 
     // IShape (colour/outline)
-    Colour GetFillColour() override;
-    void SetFillColour(const Colour& col) override;
+    Colour GetFillColour() const override;
+    void SetFillColour(Colour col) override;
 
-    Colour GetOutlineColour() override;
-    void SetOutlineColour(const Colour& col) override;
+    Colour GetOutlineColour() const override;
+    void SetOutlineColour(Colour col) override;
 
     float GetOutlineThickness() override;
     void SetOutlineThickness(float scale) override;
