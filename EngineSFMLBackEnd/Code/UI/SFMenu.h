@@ -7,7 +7,7 @@
 class SFMenu : public IMenu
 {
 public:
-	SFMenu(const Vector2f& menuSize, float outlineThickness, const Vector2u& dimensions, const MenuPositionData& menuPositionData);
+	SFMenu(const MenuConfig& config, const Vector2f& menuSize);
 	~SFMenu() = default;
 
 	IMenuCursor* AddCursor(std::shared_ptr<ISprite> spr, const MenuNav& menuNav) override;

@@ -39,6 +39,20 @@ bool SFSprite::SetTexture(const std::string& texId)
 	return true;
 }
 
+Colour SFSprite::GetColour() const
+{
+	if (auto* spr = this->GetPrimaryDrawable())
+		return spr->getColor();
+
+	return {};
+}
+
+void SFSprite::SetColour(Colour colour)
+{
+	if (auto* spr = this->GetPrimaryDrawable())
+		return spr->setColor(colour);
+}
+
 void SFSprite::SetDirection(bool dir)
 {
 	auto* sfSpr = this->GetPrimaryDrawableAs<sf::Sprite>();

@@ -38,6 +38,17 @@ public:
 		return true;
 	}
 
+    Colour GetColour() const override
+    {
+        return colour;
+    }
+
+    void SetColour(Colour col) override
+    {
+        colour = col;
+    }
+
+
 	void SetDirection(bool dir) override
     {
         direction = dir;
@@ -53,6 +64,7 @@ public:
 
     float lastDeltaTime = 0.0f;
 
+    Colour colour;
     bool direction = true;
 
     std::vector<std::string>* renderLog = nullptr;

@@ -6,8 +6,8 @@
 #include "../Drawables/SFText.h"
 #include <Utilities/Guards.h>
 
-SFMenu::SFMenu(const Vector2f& menuSize, float outlineThickness, const Vector2u& dimensions, const MenuPositionData& menuPositionData)
-	: IMenu(outlineThickness, dimensions, menuPositionData)
+SFMenu::SFMenu(const MenuConfig& config, const Vector2f& menuSize)
+	: IMenu(config)
 {
 	m_menuSpace = std::make_shared<SFRect>(menuSize, Vector2f());
 

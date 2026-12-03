@@ -24,16 +24,14 @@ public:
 	unsigned int GetCharSize() override;
 	void SetCharSize(unsigned int charSize) override;
 
-	Colour GetOutlineColour() override;
-	void SetOutlineColour(const Colour& colour) override;
+	Colour GetOutlineColour() const override;
+	void SetOutlineColour(Colour colour) override;
 
-	Colour GetFillColour() override;
-	void SetFillColour(const Colour& colour) override;
+	Colour GetFillColour() const override;
+	void SetFillColour(Colour colour) override;
 
 	float GetOutlineThickness() override;
 	void SetOutlineThickness(float thickness) override;
-
-	void ResetOutlineColour() { SetOutlineColour(m_config.m_colour); }
 
 protected:
 

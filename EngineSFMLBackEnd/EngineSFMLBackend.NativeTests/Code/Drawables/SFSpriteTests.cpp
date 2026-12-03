@@ -174,19 +174,6 @@ namespace Drawables
         }
 
         // ======================================================
-        // Update
-        // ======================================================
-
-        TEST_METHOD(SFSprite_Update_DoesNothing)
-        {
-            GameManager gm;
-
-            SFSprite sprite("DefaultTexture");
-
-            sprite.Update(0.16f);
-        }
-
-        // ======================================================
         // GetSprite
         // ======================================================
 

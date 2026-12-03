@@ -71,7 +71,7 @@ namespace Drawables
 
             auto def = Colour::Black;
 
-            auto col = text.GetOutlineColour();
+            auto col = text.GetFillColour();
 
             Assert::AreEqual(def.r, col.r);
             Assert::AreEqual(def.g, col.g);
@@ -103,45 +103,6 @@ namespace Drawables
             text.SetCharSize(30u);
 
             Assert::AreEqual(30u, text.GetCharSize());
-        }
-
-        // ======================================================
-        // ResetOutlineColour
-        // ======================================================
-
-        TEST_METHOD(SFText_ResetOutlineColour_RestoresConfiguredColour)
-        {
-            GameManager gm;
-
-            TextConfig config(
-                "Arial",
-                24u,
-                Vector2f(100.f, 200.f)
-            );
-
-            SFText text(config);
-
-            auto chg = Colour::White;
-
-            text.SetOutlineColour(chg);
-
-            auto col = text.GetOutlineColour();
-
-            Assert::AreEqual(chg.r, col.r);
-            Assert::AreEqual(chg.g, col.g);
-            Assert::AreEqual(chg.b, col.b);
-            Assert::AreEqual(chg.a, col.a);
-
-            chg = Colour::Black;
-
-            text.ResetOutlineColour();
-
-            col = text.GetOutlineColour();
-
-            Assert::AreEqual(chg.r, col.r);
-            Assert::AreEqual(chg.g, col.g);
-            Assert::AreEqual(chg.b, col.b);
-            Assert::AreEqual(chg.a, col.a);
         }
 
         // ======================================================
@@ -382,7 +343,7 @@ namespace Drawables
             Assert::IsFalse(effectPtr->updateCalled);
         }
 
-        TEST_METHOD(SFText_Update_WithEffect_SkipsNonUpdatableEffect)
+        TEST_METHOD(SFSprite_Update_WithEffect_SkipsNonUpdatableEffect)
         {
             GameManager gm;
 
